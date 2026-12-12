@@ -1,0 +1,2 @@
+# Build 03 increment 1 — guided growth
+Capture thoughts separately from actions. User defines outcome, strategy, first milestone, action date and minutes; explicit approval atomically creates a linked calendar task. Duplicate approval rejected. Known day budget checked, unknown estimates remain unknown. State v3 migrates v1/v2 in memory; old clients cannot read new state. No AI, automatic scheduling, multiple milestones, evidence or journal yet. Branch-only candidate until Chronos and Growth CI pass. Keep personal data out of Git.

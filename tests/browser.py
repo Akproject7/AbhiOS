@@ -79,6 +79,15 @@ try:
   tab.click('#nav-calendar');tab.click('#mode-week');expect(tab.locator('#mode-week')).to_have_attribute('aria-pressed','true');tab.click('#mode-year');expect(tab.locator('#days button')).to_have_count(12);tab.click('#mode-month');tab.click('#tomorrow-jump');expect(tab.locator('#tasks')).not_to_contain_text('Timed example');tab.click('#today-jump');expect(tab.locator('#tasks')).to_contain_text('Timed example')
   tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#budget')).to_contain_text('Unallocated: 90 min')
   print('PASS Chronos time budget, week/month/year navigation and persisted day plan')
+  tab.click('#nav-capture');tab.fill('#idea-text','Synthetic learning idea');tab.get_by_role('button',name='Save thought').click();expect(tab.locator('#idea-list')).to_contain_text('Synthetic learning idea')
+  tab.click('#nav-growth');tab.select_option('#idea-choice',label='Synthetic learning idea');tab.fill('#goal-outcome','Finish a practice lesson');tab.fill('#goal-strategy','Practice in small steps');tab.fill('#goal-milestone','Lesson one');tab.fill('#goal-action','Read a sample page');tab.fill('#goal-minutes','15');tab.get_by_role('button',name='Approve goal & schedule').click();expect(tab.locator('#tasks')).to_contain_text('Read a sample page')
+  tab.click('#nav-growth');expect(tab.locator('#goal-list')).to_contain_text('Finish a practice lesson');expect(tab.locator('#goal-form')).to_be_hidden()
+  tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');tab.click('#nav-growth');expect(tab.locator('#goal-list')).to_contain_text('Finish a practice lesson')
+  print('PASS capture, guided goal approval, calendar linkage and persistent growth record')
+  tab.click('#nav-today');tab.locator('#journal-panel summary').click();tab.select_option('#journal-mood','mixed');tab.fill('#journal-note','Synthetic memory');tab.fill('#journal-lesson','Small steps help');tab.get_by_role('button',name='Save reflection').click();expect(tab.locator('#journal-list')).to_contain_text('Synthetic memory')
+  tab.click('#nav-calendar');tab.click('#tomorrow-jump');expect(tab.locator('#journal-list')).not_to_contain_text('Synthetic memory');tab.click('#today-jump');expect(tab.locator('#journal-list')).to_contain_text('Synthetic memory')
+  tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#journal-list')).to_contain_text('Synthetic memory');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#journal-list').inner_text()==''
+  print('PASS journal date isolation, persistence and private UI clearing')
   assert not errors,errors
   browser.close()
 finally:

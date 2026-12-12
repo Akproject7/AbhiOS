@@ -3,3 +3,7 @@
 #vault details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}#vault summary{font-weight:650;cursor:pointer;min-height:44px;display:list-item;align-content:center}#vault details form button{margin-top:14px}
 
 select{font:inherit;min-height:44px;width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;color:var(--ink);background:var(--panel)}.mode-switch{display:flex;gap:6px;margin-bottom:14px}.mode-switch button{flex:1}.mode-switch button[aria-pressed=true]{background:var(--accent);color:white}.year-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#day-plan summary{cursor:pointer;font-weight:650;padding:8px 0}li span{flex:1;min-width:0}li button{font-size:12px;padding:6px}
+
+textarea{width:100%;resize:vertical;font:inherit;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--panel);color:var(--ink)}nav{gap:2px}nav button{min-width:0;padding:10px 3px;font-size:12px}#idea-list,#goal-list{margin:12px 0}#capture-panel h2:not(:first-child),#growth-panel h2:not(:first-child){margin-top:24px}
+
+#journal-panel summary{font-weight:650;cursor:pointer;padding:8px 0}#journal-list article{min-width:0;width:100%}#journal-list p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}#journal-list li{align-items:start}

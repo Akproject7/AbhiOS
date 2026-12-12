@@ -1,0 +1,2 @@
+# Build 04 candidate — Life Journal
+Date-linked append-only text reflections, optional mood, lessons and next step, calendar marker, encrypted local storage. Payload v4 migrates v1–v3 in memory. No automatic tasks or scores. Photos/video/document attachments, editing history, search and period reviews are deferred until storage architecture is verified. Exact duplicate entries rejected. No private data in source. Tests pending; prior live version unchanged.
