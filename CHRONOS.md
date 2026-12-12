@@ -1,0 +1,2 @@
+# Build 02 — Chronos foundation
+First increment: pure civil-date arithmetic, Monday-based week, daily agenda, explicit time budgeting. Uses existing vault model without schema changes. Duty labels are reserved types, not yet persisted or inferred. Next increments: date navigation UI, actual duty/rest settings, versioned migration and recurrence with stable occurrence IDs, completion history, explicit rescheduling. Never overwrite old completed actions or silently move deadlines. No automatic scheduling or personal data in source.
