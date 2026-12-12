@@ -13,3 +13,5 @@ Build 03 branch candidate: idea inbox and guided goal approval with linked calen
 Build 02 and Build 03 first browser runs failed after idle-lock scenario: Day Plan summary not visible. Core passed. Main retest isolates clock-controlled page, reloads and unlocks. Build 04 candidate branch contains same test isolation, v4 journal schema and date-linked reflection UI. No merge/deployment until all required tests pass. Media attachments and periodic reviews remain pending.
 
 Build 05 branch: local guidance and recovery plans using existing v4 encrypted schema, explicit time/energy input, no automatic tasks. Chronos retest passed run 48958507635 (6 core tests and browser suite); deployment requested from exact verified commit. Journal and guidance candidates require full CI before merge or deployment. Remaining automatic recurrence, media and detailed reviews deferred.
+
+Build 06 candidate: private knowledge/method library, v5 migration, search and practice linkage. CI required before merging or deploying. Build 05 cumulative verification passed run 48958907774. No external data transfer.

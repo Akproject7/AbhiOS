@@ -94,6 +94,12 @@ try:
   tab.locator('#guidance-panel summary').click();tab.fill('#recovery-trigger','I get distracted');tab.fill('#recovery-response','take a short break');tab.get_by_role('button',name='Save recovery plan').click();expect(tab.locator('#journal-list')).to_contain_text('If I get distracted, then I will take a short break.')
   tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#journal-list')).to_contain_text('If I get distracted, then I will take a short break.');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#suggestions').inner_text()==''
   print('PASS time-aware recovery suggestions and private recovery plan persistence')
+  tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#workspace')).to_be_visible();tab.click('#nav-vault');tab.locator('#library-panel summary').click()
+  tab.select_option('#knowledge-kind','method');tab.fill('#knowledge-title','Sample learning method');tab.fill('#knowledge-topic','Learning');tab.fill('#knowledge-lesson','Practice in small sessions');tab.fill('#knowledge-practice','Review one sample page');tab.get_by_role('button',name='Save knowledge').click();expect(tab.locator('#knowledge-list')).to_contain_text('Sample learning method')
+  tab.fill('#library-search','not found');expect(tab.locator('#library-count')).to_have_text('0 of 1 entries');tab.fill('#library-search','Learning');expect(tab.locator('#knowledge-list')).to_contain_text('Sample learning method')
+  tab.select_option('#practice-choice',label='Sample learning method');tab.fill('#practice-minutes','10');tab.get_by_role('button',name='Schedule practice').click();expect(tab.locator('#tasks')).to_contain_text('Review one sample page')
+  tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');tab.click('#nav-vault');expect(tab.locator('#knowledge-list')).to_contain_text('Sample learning method');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#knowledge-list').inner_text()==''
+  print('PASS private library, search, calendar practice and persistence')
   assert not errors,errors
   browser.close()
 finally:

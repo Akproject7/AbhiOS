@@ -9,3 +9,5 @@ textarea{width:100%;resize:vertical;font:inherit;border:1px solid var(--line);bo
 #journal-panel summary{font-weight:650;cursor:pointer;padding:8px 0}#journal-list article{min-width:0;width:100%}#journal-list p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}#journal-list li{align-items:start}
 
 #guidance-panel summary{font-weight:650;cursor:pointer;padding:8px 0}#suggestions li{white-space:pre-wrap}#guidance-panel details{border-top:1px solid var(--line);padding-top:12px}
+
+#library-panel summary{font-weight:650;cursor:pointer;padding:8px 0}#knowledge-list article{width:100%;min-width:0}#knowledge-list p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}#practice-form{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
