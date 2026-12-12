@@ -1,0 +1,13 @@
+import {cpSync,readFileSync,writeFileSync,rmSync,mkdirSync,existsSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {build} from 'esbuild';
+const run=(cmd,args)=>execFileSync(cmd,args,{stdio:'inherit'});
+run('npm',['run','build']);
+rmSync('android-dist',{recursive:true,force:true});cpSync('dist','android-dist',{recursive:true});rmSync('android-dist/sw.js',{force:true});
+const html=readFileSync('android-dist/index.html','utf8');if(!html.includes('src="./app.js"'))throw Error('Missing app bootstrap');
+writeFileSync('android-dist/index.html',html.replace('src="./app.js"','src="./native-bootstrap.js"').replace('BUILD 07','BUILD 08'));
+await build({entryPoints:['native/bootstrap.mjs'],bundle:true,format:'esm',target:'es2022',external:['./app.js'],outfile:'android-dist/native-bootstrap.js'});
+if(!existsSync('android'))run('npx',['--no-install','cap','add','android']);
+const java='android/app/src/main/java/com/abhios/app';mkdirSync(java,{recursive:true});cpSync('native/android/MainActivity.java',java+'/MainActivity.java');cpSync('native/android/VaultPlugin.java',java+'/VaultPlugin.java');
+const manifest='android/app/src/main/AndroidManifest.xml';let xml=readFileSync(manifest,'utf8');if(!xml.includes('<application'))throw Error('Invalid Android manifest');xml=xml.replace(/android:allowBackup="[^"]*"/g,'').replace(/android:usesCleartextTraffic="[^"]*"/g,'').replace(/android:fullBackupContent="[^"]*"/g,'').replace('<application','<application android:allowBackup="false" android:usesCleartextTraffic="false" android:fullBackupContent="false"');writeFileSync(manifest,xml);
+run('npx',['--no-install','cap','sync','android']);

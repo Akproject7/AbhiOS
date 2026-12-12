@@ -5,3 +5,10 @@ dist/
 .vercel/
 __pycache__/
 .test-venv/
+
+/android/
+/android-dist/
+*.apk
+*.aab
+*.jks
+*.keystore
