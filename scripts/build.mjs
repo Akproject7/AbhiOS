@@ -1,0 +1,10 @@
+import {cpSync,readdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+cpSync('public','dist',{recursive:true});
+const files=readdirSync('dist').filter(f=>f!=='sw.js').sort();
+const hash=createHash('sha256');for(const f of files)hash.update(f).update(readFileSync('dist/'+f));
+const version=hash.digest('hex').slice(0,16);
+writeFileSync('dist/sw.js',`const CACHE='abhios-shell-${version}',FILES=${JSON.stringify(files.map(f=>'./'+f))};
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
+self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('abhios-shell-')&&k!==CACHE).map(k=>caches.delete(k))))])));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url),base=new URL(self.registration.scope);if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname))return;const path='./'+u.pathname.slice(base.pathname.length);if(e.request.mode==='navigate'&&(path==='./'||path==='./index.html')){e.respondWith(caches.open(CACHE).then(c=>c.match('./index.html')).then(r=>r||fetch(e.request)));}else if(FILES.includes(path)&&!u.search){e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));}});`);
