@@ -13,3 +13,5 @@ Build 03 branch candidate: idea inbox and guided goal approval with linked calen
 Build 02 and Build 03 first browser runs failed after idle-lock scenario: Day Plan summary not visible. Core passed. Main retest isolates clock-controlled page, reloads and unlocks. Build 04 candidate branch contains same test isolation, v4 journal schema and date-linked reflection UI. No merge/deployment until all required tests pass. Media attachments and periodic reviews remain pending.
 
 Verified cumulative Build 04 at 8939c24: run 48958631847 passed eight core tests and all nine browser scenarios, including growth and journal. Main integrates the exact verified source tree with main's Chronos documentation preserved; no force push. PR #1 reported non-mergeable. Build 05 candidate remains on separate branch.
+
+Build 05 verified at f52b471, run 48958907774: nine core tests and ten browser scenarios passed. Main integrates verified snapshot, retaining Chronos and prior handover documentation. Guidance uses local rules only, no automatic tasks. Build 06 begins separately.
