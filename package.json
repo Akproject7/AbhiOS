@@ -1,0 +1,1 @@
+{"name":"abhios","version":"0.0.1","private":true,"type":"module","scripts":{"build":"tsc","test":"npm run build && node --test tests/core.test.mjs"},"devDependencies":{"typescript":"5.8.3"}}

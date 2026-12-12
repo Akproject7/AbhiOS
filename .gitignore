@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env*
+*.abhiVault
+.vercel/
+__pycache__/
+.test-venv/

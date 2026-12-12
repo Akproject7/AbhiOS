@@ -1,0 +1,7 @@
+import type {Envelope} from './crypto.js';
+export type RecordV1={revision:number;envelope:Envelope};
+const STORE='vault', KEY='owner';
+function db():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const r=indexedDB.open('abhios-local-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Close other AbhiOS tabs'));});}
+export async function read():Promise<RecordV1|undefined>{const d=await db();try{return await new Promise((resolve,reject)=>{const tx=d.transaction(STORE);const r=tx.objectStore(STORE).get(KEY);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{d.close();}}
+// Compare-and-swap inside a single transaction; stale tabs cannot overwrite newer state.
+export async function write(envelope:Envelope,expected:number):Promise<number>{const d=await db();try{return await new Promise((resolve,reject)=>{const tx=d.transaction(STORE,'readwrite'),store=tx.objectStore(STORE),r=store.get(KEY);let conflict=false;r.onsuccess=()=>{if((r.result?.revision??0)!==expected){conflict=true;tx.abort();return;}store.put({revision:expected+1,envelope},KEY);};tx.oncomplete=()=>resolve(expected+1);tx.onabort=()=>reject(Error(conflict?'Vault changed in another tab. Lock and unlock to reload.':'Save failed; previous data retained.'));tx.onerror=()=>reject(Error('Storage write failed'));});}finally{d.close();}}
