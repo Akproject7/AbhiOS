@@ -111,6 +111,19 @@ try:
   tab.locator('#review-panel summary').click();tab.set_input_files('#compare-file',str(backup));tab.fill('#compare-pass',password);tab.get_by_role('button',name='Compare backups').click();expect(tab.locator('#status')).to_contain_text('Differences found. No data changed.');expect(tab.locator('#compare-result')).to_contain_text('tasks:')
   expect(tab.locator('#money-list')).to_contain_text('Sample expense');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#review-list').inner_text()=='';assert tab.locator('#compare-result').inner_text()==''
   print('PASS local weekly review and non-destructive encrypted snapshot comparison')
+  # Full current-schema encrypted export and restore into a separate desktop profile.
+  tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#workspace')).to_be_visible();tab.click('#nav-vault');expect(tab.locator('#nav-vault')).to_have_attribute('aria-current','page');expect(tab.locator('#action-panel')).to_be_hidden()
+  with tab.expect_download() as full_dl: tab.click('#export')
+  full=Path(temp)/'full-current.abhiVault';full_dl.value.save_as(full)
+  for plaintext in ['Synthetic memory','Sample learning method','Sample expense','Sample toolkit','Sample chore','Finish a practice lesson',new_password]: assert plaintext not in full.read_text()
+  fresh=browser.new_context(viewport={'width':1280,'height':900},timezone_id='Asia/Kolkata');restored=fresh.new_page();restored.on('pageerror',lambda e:errors.append(str(e)));restored.goto(url)
+  restored.set_input_files('#file',str(full));restored.fill('#restore-pass',new_password);restored.get_by_role('button',name='Restore on this device').click();expect(restored.locator('#journal-list')).to_contain_text('Synthetic memory');expect(restored.locator('#tasks')).to_contain_text('Sample chore')
+  restored.click('#nav-growth');expect(restored.locator('#goal-list')).to_contain_text('Finish a practice lesson');restored.click('#nav-vault');expect(restored.locator('#knowledge-list')).to_contain_text('Sample learning method');expect(restored.locator('#money-list')).to_contain_text('Sample expense');expect(restored.locator('#item-list')).to_contain_text('Sample toolkit');expect(restored.locator('#responsibility-list')).to_contain_text('Sample chore')
+  assert restored.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  restored.click('#nav-today');restored.set_viewport_size({'width':320,'height':740});assert restored.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  restored.click('#lock');expect(restored.locator('#workspace')).to_be_hidden();assert restored.locator('#knowledge-list').inner_text()=='';assert restored.locator('#journal-list').inner_text()==''
+  fresh.close()
+  print('PASS full current-schema encrypted transfer, desktop and 320px layout, navigation and lock')
   assert not errors,errors
   browser.close()
 finally:

@@ -1,0 +1,7 @@
+# AbhiOS v1.0.0-rc.1 — Build 10 candidate
+
+This is not a stable release. Verified web deployment remains v0.7.0 until cumulative RC tests pass. Build 08 web/core passed; Android SDK setup failed twice before Gradle. Build 09 passed 13 core tests; browser installation failed with apt HTTP 403, so no browser result. RC explicitly uses supported SDK packages and browser-only download on Ubuntu runner; missing OS libraries must be resolved rather than skipping tests.
+
+RC improvements: active navigation, compact My Life shortcuts, responsive desktop workspace, 320px mobile layout, full form disabling during writes, clean build output, expanded encrypted export/restore regression across all modules. No schema bump. Full device testing, independent security review, anonymous host access check, release signing, Android native storage/SAF lifecycle tests, real upgrade tests and restore with large files are not complete. No cloud sync, no external AI, no paid services. Real sensitive personal data remains out of testing and Git.
+
+Remaining product gaps: recurring habits/routines, multi-milestone goals, editing/deletion and correction workflows, larger media storage, notifications, biometric unlock, optional encrypted multi-device sync. Do not represent checkpoint count as product completion. Require explicit test results before promoting RC; no stable label until these release gates are resolved or explicitly descoped.

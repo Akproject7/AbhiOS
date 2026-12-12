@@ -1,7 +1,7 @@
 name: Android candidate APK
 on:
   push:
-    branches: [build08-android]
+    branches: [build08-android, build10-stabilize]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,9 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          packages: 'platform-tools'
+          log-accepted-android-sdk-licenses: false
       - name: Compile debug APK
         run: |
           java -version
@@ -35,7 +38,7 @@ jobs:
           ./gradlew --no-daemon assembleDebug
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: AbhiOS-build08-debug-test-only
+          name: AbhiOS-android-debug-test-only
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7

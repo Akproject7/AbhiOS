@@ -1,7 +1,7 @@
-name: Build 00 verification
+name: AbhiOS regression verification
 on:
   push:
-    branches: [main, build03-growth, build04-journal, build05-guidance, build06-library, build07-life, build08-android, build09-insights]
+    branches: [main, build03-growth, build04-journal, build05-guidance, build06-library, build07-life, build08-android, build09-insights, build10-stabilize]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +24,6 @@ jobs:
         run: |
           python3 -m venv .test-venv
           .test-venv/bin/python -m pip install playwright==1.57.0
-          .test-venv/bin/python -m playwright install --with-deps chromium
+          .test-venv/bin/python -m playwright install chromium
       - name: Browser verification
         run: .test-venv/bin/python tests/browser.py
