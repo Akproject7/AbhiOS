@@ -71,7 +71,9 @@ try:
   idle.clock.fast_forward(301000);expect(idle.locator('#gate-title')).to_have_text('Unlock your vault');expect(idle.locator('#workspace')).to_be_hidden();assert idle.locator('#tasks').inner_text()==''
   print('PASS automatic inactivity lock and private UI clearing')
   # Chronos UI regression with existing vault.
-  tab.click('#nav-today');tab.get_by_text('Duty, rest & time budget',exact=True).click()
+  idle.close()
+  tab.reload();expect(tab.locator('#gate-title')).to_have_text('Unlock your vault');tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#workspace')).to_be_visible();expect(tab.locator('#day-plan')).to_be_visible()
+  tab.locator('#day-plan summary').click();expect(tab.locator('#plan-form')).to_be_visible()
   tab.select_option('#duty','night');tab.select_option('#day-mode','recovery');tab.fill('#commitment','720');tab.fill('#rest','480');tab.fill('#buffer','120');tab.get_by_role('button',name='Save day plan').click();expect(tab.locator('#budget')).to_contain_text('Available personal time: 120 min')
   tab.fill('#title','Timed example');tab.fill('#duration','30');tab.get_by_role('button',name='Add action').click();expect(tab.locator('#budget')).to_contain_text('Unallocated: 90 min')
   tab.click('#nav-calendar');tab.click('#mode-week');expect(tab.locator('#mode-week')).to_have_attribute('aria-pressed','true');tab.click('#mode-year');expect(tab.locator('#days button')).to_have_count(12);tab.click('#mode-month');tab.click('#tomorrow-jump');expect(tab.locator('#tasks')).not_to_contain_text('Timed example');tab.click('#today-jump');expect(tab.locator('#tasks')).to_contain_text('Timed example')
@@ -82,6 +84,10 @@ try:
   tab.click('#nav-growth');expect(tab.locator('#goal-list')).to_contain_text('Finish a practice lesson');expect(tab.locator('#goal-form')).to_be_hidden()
   tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');tab.click('#nav-growth');expect(tab.locator('#goal-list')).to_contain_text('Finish a practice lesson')
   print('PASS capture, guided goal approval, calendar linkage and persistent growth record')
+  tab.click('#nav-today');tab.locator('#journal-panel summary').click();tab.select_option('#journal-mood','mixed');tab.fill('#journal-note','Synthetic memory');tab.fill('#journal-lesson','Small steps help');tab.get_by_role('button',name='Save reflection').click();expect(tab.locator('#journal-list')).to_contain_text('Synthetic memory')
+  tab.click('#nav-calendar');tab.click('#tomorrow-jump');expect(tab.locator('#journal-list')).not_to_contain_text('Synthetic memory');tab.click('#today-jump');expect(tab.locator('#journal-list')).to_contain_text('Synthetic memory')
+  tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#journal-list')).to_contain_text('Synthetic memory');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#journal-list').inner_text()==''
+  print('PASS journal date isolation, persistence and private UI clearing')
   assert not errors,errors
   browser.close()
 finally:
