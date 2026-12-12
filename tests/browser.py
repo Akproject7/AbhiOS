@@ -88,6 +88,12 @@ try:
   tab.click('#nav-calendar');tab.click('#tomorrow-jump');expect(tab.locator('#journal-list')).not_to_contain_text('Synthetic memory');tab.click('#today-jump');expect(tab.locator('#journal-list')).to_contain_text('Synthetic memory')
   tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#journal-list')).to_contain_text('Synthetic memory');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#journal-list').inner_text()==''
   print('PASS journal date isolation, persistence and private UI clearing')
+  tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#guidance-panel')).to_be_visible()
+  tab.fill('#title','Five minute example');tab.fill('#duration','5');tab.get_by_role('button',name='Add action').click();expect(tab.locator('#tasks')).to_contain_text('Five minute example')
+  tab.fill('#free-window','30');tab.select_option('#energy','low');expect(tab.locator('#guidance-summary')).to_contain_text('Suggested action limit: 10 min');expect(tab.locator('#suggestions')).to_contain_text('Five minute example');expect(tab.locator('#suggestions')).not_to_contain_text('Timed example')
+  tab.locator('#guidance-panel summary').click();tab.fill('#recovery-trigger','I get distracted');tab.fill('#recovery-response','take a short break');tab.get_by_role('button',name='Save recovery plan').click();expect(tab.locator('#journal-list')).to_contain_text('If I get distracted, then I will take a short break.')
+  tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#journal-list')).to_contain_text('If I get distracted, then I will take a short break.');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#suggestions').inner_text()==''
+  print('PASS time-aware recovery suggestions and private recovery plan persistence')
   assert not errors,errors
   browser.close()
 finally:

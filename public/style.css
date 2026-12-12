@@ -7,3 +7,5 @@ select{font:inherit;min-height:44px;width:100%;border:1px solid var(--line);bord
 textarea{width:100%;resize:vertical;font:inherit;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--panel);color:var(--ink)}nav{gap:2px}nav button{min-width:0;padding:10px 3px;font-size:12px}#idea-list,#goal-list{margin:12px 0}#capture-panel h2:not(:first-child),#growth-panel h2:not(:first-child){margin-top:24px}
 
 #journal-panel summary{font-weight:650;cursor:pointer;padding:8px 0}#journal-list article{min-width:0;width:100%}#journal-list p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}#journal-list li{align-items:start}
+
+#guidance-panel summary{font-weight:650;cursor:pointer;padding:8px 0}#suggestions li{white-space:pre-wrap}#guidance-panel details{border-top:1px solid var(--line);padding-top:12px}
