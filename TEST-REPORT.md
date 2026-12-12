@@ -1,0 +1,2 @@
+# Build 00 verification
+Local TypeScript compilation and three core tests passed, including calendar validation, action IDs and encryption roundtrip / wrong passphrase / tampering rejection. The local browser environment blocked navigation. Offline reload, IndexedDB, browser backup restoration, mobile layout and stale-tab behavior remain unverified. GitHub Actions workflow uses synthetic data only and read-only repository permissions. Inspect actual run results before declaring a release.

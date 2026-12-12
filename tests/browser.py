@@ -1,0 +1,59 @@
+"""Run with built dist and Python Playwright + Chromium installed."""
+from playwright.sync_api import sync_playwright, expect
+from pathlib import Path
+import tempfile, subprocess, time, json, base64, os, urllib.request
+root=Path(__file__).resolve().parents[1]
+server=subprocess.Popen(['python3','-m','http.server','8765','--bind','127.0.0.1','--directory',str(root/'dist')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+url='http://127.0.0.1:8765/'
+password='synthetic fixture passphrase 2026'
+try:
+ with tempfile.TemporaryDirectory() as temp, sync_playwright() as p:
+  executable=os.environ.get('CHROMIUM_EXECUTABLE')
+  browser=p.chromium.launch(**({'executable_path':executable} if executable else {}))
+  ctx=browser.new_context(viewport={'width':360,'height':800},timezone_id='Asia/Kolkata',accept_downloads=True)
+  page=ctx.new_page(); errors=[]; page.on('pageerror',lambda e:errors.append(str(e)))
+  for i in range(20):
+   try:
+    with urllib.request.urlopen(url,timeout=1) as response:
+     if response.status==200: break
+   except OSError: time.sleep(.2)
+  else: raise RuntimeError('Local test server did not become ready')
+  response=page.goto(url,timeout=10000)
+  if response is None or response.status != 200:
+   raise RuntimeError(f'App navigation failed: {response.status if response else None}, URL={page.url}')
+  expect(page.locator('#gate-title')).to_have_text('Create your local vault')
+  page.fill('#pass',password);page.fill('#confirm',password);page.click('#unlock');expect(page.locator('#heading')).to_have_text('Today')
+  page.fill('#title','Synthetic daily action');page.get_by_role('button',name='Add action').click();expect(page.locator('#tasks')).to_contain_text('Synthetic daily action');expect(page.locator('#status')).to_have_text('Saved on this device.')
+  page.get_by_role('checkbox',name='Complete Synthetic daily action').check();expect(page.locator('#summary')).to_have_text('1 of 1 completed')
+  page.click('#nav-calendar');expect(page.locator('#calendar')).to_be_visible();page.click('#next');page.click('#prev');page.click('#today-jump');expect(page.locator('#tasks')).to_contain_text('Synthetic daily action')
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  print('PASS mobile viewport, local vault, add/complete action, month navigation')
+  # Confirm storage does not include plaintext and data survives reload.
+  raw=page.evaluate('''() => new Promise((resolve,reject)=>{const q=indexedDB.open('abhios-local-v1',1);q.onsuccess=()=>{const r=q.result.transaction('vault').objectStore('vault').get('owner');r.onsuccess=()=>{resolve(JSON.stringify(r.result));q.result.close()};r.onerror=reject};q.onerror=reject})''')
+  assert 'Synthetic daily action' not in raw and password not in raw
+  page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=15000)
+  ctx.set_offline(True);page.reload();expect(page.locator('#gate-title')).to_have_text('Unlock your vault')
+  page.fill('#pass','wrong password');page.click('#unlock');expect(page.locator('#status')).to_have_text('Incorrect passphrase or damaged vault.');expect(page.locator('#workspace')).to_be_hidden()
+  page.fill('#pass',password);page.click('#unlock');expect(page.locator('#tasks')).to_contain_text('Synthetic daily action');expect(page.locator('#summary')).to_have_text('1 of 1 completed')
+  page.fill('#title','Offline action');page.get_by_role('button',name='Add action').click();expect(page.locator('#tasks')).to_contain_text('Offline action')
+  page.reload();page.fill('#pass',password);page.click('#unlock');expect(page.locator('#tasks')).to_contain_text('Offline action')
+  print('PASS encrypted IndexedDB, wrong passphrase denied, offline reload/unlock/write/persistence')
+  page.click('#nav-vault')
+  with page.expect_download() as dl: page.click('#export')
+  backup=Path(temp)/'test.abhiVault';dl.value.save_as(backup)
+  assert 'Offline action' not in backup.read_text()
+  page.click('#lock');expect(page.locator('#workspace')).to_be_hidden();assert page.locator('#tasks').inner_text()=='';expect(page.locator('#restore-form')).to_be_hidden()
+  ctx.set_offline(False)
+  other=browser.new_context();dest=other.new_page();dest.goto(url);expect(dest.locator('#restore-form')).to_be_visible()
+  dest.set_input_files('#file',str(backup));dest.fill('#restore-pass','wrong pass');dest.get_by_role('button',name='Restore on this device').click();expect(dest.locator('#status')).to_have_text('Backup validation failed. No data changed.')
+  altered=json.loads(backup.read_text());b=bytearray(base64.b64decode(altered['data']));b[0]^=1;altered['data']=base64.b64encode(b).decode();bad=Path(temp)/'bad.abhiVault';bad.write_text(json.dumps(altered));dest.set_input_files('#file',str(bad));dest.fill('#restore-pass',password);dest.get_by_role('button',name='Restore on this device').click();expect(dest.locator('#status')).to_have_text('Backup validation failed. No data changed.')
+  dest.set_input_files('#file',str(backup));dest.fill('#restore-pass',password);dest.get_by_role('button',name='Restore on this device').click();expect(dest.locator('#tasks')).to_contain_text('Offline action');expect(dest.locator('#summary')).to_have_text('1 of 2 completed')
+  print('PASS manual lock, encrypted file export, wrong/tampered backup rejected, fresh-context restoration')
+  tab=other.new_page();tab.goto(url);expect(tab.locator('#gate-title')).to_have_text('Unlock your vault');tab.fill('#pass',password);tab.click('#unlock');expect(tab.locator('#tasks')).to_contain_text('Offline action')
+  dest.fill('#title','First tab wins');dest.get_by_role('button',name='Add action').click();expect(dest.locator('#tasks')).to_contain_text('First tab wins')
+  tab.fill('#title','Stale write');tab.get_by_role('button',name='Add action').click();expect(tab.locator('#status')).to_contain_text('Vault changed in another tab');tab.click('#lock');tab.fill('#pass',password);tab.click('#unlock');expect(tab.locator('#tasks')).to_contain_text('First tab wins');expect(tab.locator('#tasks')).not_to_contain_text('Stale write')
+  print('PASS stale tab cannot overwrite newer records')
+  assert not errors,errors
+  browser.close()
+finally:
+ server.terminate();server.wait()

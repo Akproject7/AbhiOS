@@ -1,0 +1,29 @@
+name: Build 00 verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Compile and test core
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Install test browser
+        run: |
+          python3 -m venv .test-venv
+          .test-venv/bin/python -m pip install playwright==1.57.0
+          .test-venv/bin/python -m playwright install --with-deps chromium
+      - name: Browser verification
+        run: .test-venv/bin/python tests/browser.py
