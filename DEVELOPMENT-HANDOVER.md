@@ -5,3 +5,5 @@ Build 00: technical tests passed at 1b76ea7. GitHub Actions run 48953071404. Ver
 Next: Build 01 secure foundation. Preserve backup format compatibility and existing data; strengthen session lifecycle, backup verification and migration safety, test storage failure and recovery paths, add strict hosting response headers, and review platform storage limitations. Native Android and account-level auth remain separate release gates. Do not label production-safe until reviewed. Pin dependencies with a lockfile and repeat full browser CI for each change.
 
 Build 01 candidate: maintain v1 format, non-destructive backup verification, atomic passphrase change, idle/resume locking, and configured security headers. New browser tests must pass before deployment. No cloud, private data, or Supabase modifications.
+
+Build 02 candidate: encrypted payload v2, migration from v1, Chronos date navigation, manual daily plan, optional estimates and explicit rescheduling. Preserve old backup files and use updated client; do not downgrade after saving v2. Recurrence and advanced scheduling remain pending. CI required before deployment.
