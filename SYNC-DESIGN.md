@@ -1,0 +1,5 @@
+# Build 09 — local insights and optional sync design
+
+Implemented: seven-day local aggregate review, explicit end date, estimated minutes (not measured activity), recorded income/expense, reflections and planning coverage. No life scores or mood predictions. Authenticated comparison of local and encrypted backup records, by ID/date, without modifying data or inferring newest copy. Comparison is not synchronization or merge.
+
+Future opt-in transport: owner authentication separate from vault passphrase; client encrypts before any transfer; server holds ciphertext and opaque revision only. Enforce owner-scoped access and atomic compare-and-swap updates. Reject stale versions, preserve both copies on conflict and require explicit resolution. No service-role secrets in clients. No silent uploads, no AI service receives vault data. Do not provision or activate cloud storage until ownership, RLS, authentication, cost, conflict, backup and multi-device tests pass. Supabase remains untouched. No external AI or automatic sync in this build.

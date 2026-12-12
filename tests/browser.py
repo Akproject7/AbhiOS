@@ -107,6 +107,10 @@ try:
   tab.get_by_text('Responsibilities & routines',exact=True).click();tab.select_option('#responsibility-kind','personal');tab.fill('#responsibility-title','Sample chore');tab.fill('#responsibility-minutes','5');tab.get_by_role('button',name='Schedule responsibility').click();expect(tab.locator('#tasks')).to_contain_text('Sample chore')
   tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');tab.click('#nav-vault');expect(tab.locator('#money-list')).to_contain_text('Sample expense');expect(tab.locator('#item-list')).to_contain_text('Sample toolkit');expect(tab.locator('#responsibility-list')).to_contain_text('Sample chore');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#money-list').inner_text()==''
   print('PASS personal life ledger, belongings, responsibilities and encrypted persistence')
+  tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#workspace')).to_be_visible();tab.click('#nav-vault');expect(tab.locator('#review-panel')).to_be_visible();expect(tab.locator('#review-list')).to_contain_text('Recorded income')
+  tab.locator('#review-panel summary').click();tab.set_input_files('#compare-file',str(backup));tab.fill('#compare-pass',password);tab.get_by_role('button',name='Compare backups').click();expect(tab.locator('#status')).to_contain_text('Differences found. No data changed.');expect(tab.locator('#compare-result')).to_contain_text('tasks:')
+  expect(tab.locator('#money-list')).to_contain_text('Sample expense');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#review-list').inner_text()=='';assert tab.locator('#compare-result').inner_text()==''
+  print('PASS local weekly review and non-destructive encrypted snapshot comparison')
   assert not errors,errors
   browser.close()
 finally:

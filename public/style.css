@@ -13,3 +13,5 @@ textarea{width:100%;resize:vertical;font:inherit;border:1px solid var(--line);bo
 #library-panel summary{font-weight:650;cursor:pointer;padding:8px 0}#knowledge-list article{width:100%;min-width:0}#knowledge-list p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}#practice-form{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
 
 #life-panel details{border-top:1px solid var(--line);padding:12px 0}#life-panel summary{font-weight:650;cursor:pointer;min-height:36px}#item-list select{width:120px;flex-shrink:0}#money-summary{overflow-wrap:anywhere}
+
+#review-panel summary{font-weight:650;cursor:pointer;padding:12px 0}#review-panel details{border-top:1px solid var(--line);margin-top:12px}#review-list li,#compare-result li{font-size:14px;overflow-wrap:anywhere}

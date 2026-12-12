@@ -19,3 +19,5 @@ Build 06 candidate: private knowledge/method library, v5 migration, search and p
 Build 07 candidate: v6 encrypted life records, manual INR ledger, belongings status and linked responsibilities. Build 06 verified run 48959403515. CI required before integrating/deploying. No external data transfer or Supabase modifications.
 
 Build 08 Android candidate: bundled Capacitor shell, SQLite envelope bridge, SAF export, native background lock request and screenshot protection, debug APK workflow. Browser remains IndexedDB. Native compile, real-device lifecycle, offline, import and storage verification pending. Notifications and release signing deferred. Build 07 CI must pass before any production update.
+
+Build 09 candidate: local weekly review and authenticated backup comparison; no schema bump, no cloud sync activation. Android initial APK failed before Gradle due to missing SDK; pinned JDK/SDK setup correction at 42fd689. Android browser/core tests had passed. Native compilation and device checks remain independent release gates. Build 07 verified live; do not release candidates until tests pass.
