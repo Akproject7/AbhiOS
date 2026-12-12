@@ -1,0 +1,2 @@
+# Build 07 candidate
+Manual INR ledger, exact integer paise, month totals and no claim of actual bank balance. Belongings with wanted/owned/repair/retired status. Single calendar-linked responsibilities across personal, work, family and health routines. v6 migrates prior payloads. No bank connections, debt management, reminders, recurring routines, health diagnosis or automatic purchasing. Corrections/record deletion and richer planning deferred. CI pending.
