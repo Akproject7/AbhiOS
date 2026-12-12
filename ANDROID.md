@@ -5,3 +5,5 @@ Capacitor 8.0.0 + Node 22 + Android SDK 36/JDK21, locally bundled assets, applic
 Local build: install exact native tools from Android workflow, run node scripts/android-prepare.mjs, cd android, ./gradlew assembleDebug. Generated Android directory is ignored; source templates remain tracked. Do not publish debug APK to app stores.
 
 First APK run 48960159261 passed 12 core tests and native project preparation, but failed before Gradle because sdkmanager was unavailable and JAVA_HOME was empty. Explicit pinned JDK/SDK setup added; APK still unverified.
+
+Second APK run 48960735869: JDK setup succeeded; SDK setup failed because the action default requests obsolete package 'tools'. Explicit supported platform-tools package selected; compile still pending.
