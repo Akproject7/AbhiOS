@@ -1,0 +1,2 @@
+# Build 06 candidate
+Second Brain under My Life: manual knowledge entries with source, type, topic, lesson and optional practice; local search and type filter; explicit calendar scheduling with known-budget checks, duplicate prevention and linked completion counts. Encrypted payload v5 reads v1–v4; old clients must be updated, not reset. No external source fetching, AI summaries, attachment ingestion, or automatic recommendations. Tests pending.

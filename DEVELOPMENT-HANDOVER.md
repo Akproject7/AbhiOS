@@ -15,3 +15,5 @@ Build 02 and Build 03 first browser runs failed after idle-lock scenario: Day Pl
 Verified cumulative Build 04 at 8939c24: run 48958631847 passed eight core tests and all nine browser scenarios, including growth and journal. Main integrates the exact verified source tree with main's Chronos documentation preserved; no force push. PR #1 reported non-mergeable. Build 05 candidate remains on separate branch.
 
 Build 05 verified at f52b471, run 48958907774: nine core tests and ten browser scenarios passed. Main integrates verified snapshot, retaining Chronos and prior handover documentation. Guidance uses local rules only, no automatic tasks. Build 06 begins separately.
+
+Build 06 verified at cfaf423, run 48959403515: ten core tests and eleven browser scenarios passed. Main integrates verified library snapshot preserving prior documentation. Build 07 starts separately.

@@ -12,7 +12,8 @@ async function key(pass:string,salt:Uint8Array){
 export async function seal(state:State,pass:string):Promise<Envelope>{
   if(pass.length<14)throw Error('Use at least 14 characters; prefer several random words.');
   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:AAD,tagLength:128},await key(pass,salt),enc.encode(JSON.stringify(validate(state))));
+  const payload=enc.encode(JSON.stringify(validate(state)));if(payload.length+16>18000000)throw Error('Vault size limit reached. Keep an encrypted backup and reduce new data before saving.');
+  const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:AAD,tagLength:128},await key(pass,salt),payload);
   return {format:'abhiVault',version:1,kdf:'PBKDF2-SHA256',iterations:600000,cipher:'AES-256-GCM',salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(ciphertext))};
 }
 export async function openVault(raw:unknown,pass:string):Promise<State>{
