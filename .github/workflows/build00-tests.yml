@@ -1,7 +1,7 @@
 name: Build 00 verification
 on:
   push:
-    branches: [main]
+    branches: [main, build03-growth, build04-journal]
   workflow_dispatch:
 permissions:
   contents: read

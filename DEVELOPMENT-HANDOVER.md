@@ -7,3 +7,7 @@ Next: Build 01 secure foundation. Preserve backup format compatibility and exist
 Build 01 candidate: maintain v1 format, non-destructive backup verification, atomic passphrase change, idle/resume locking, and configured security headers. New browser tests must pass before deployment. No cloud, private data, or Supabase modifications.
 
 Build 02 candidate: encrypted payload v2, migration from v1, Chronos date navigation, manual daily plan, optional estimates and explicit rescheduling. Preserve old backup files and use updated client; do not downgrade after saving v2. Recurrence and advanced scheduling remain pending. CI required before deployment.
+
+Build 03 branch candidate: idea inbox and guided goal approval with linked calendar action, encrypted payload v3 migration, budget check, duplicate rejection. Main stays at Chronos candidate pending CI; no deployment before both verify. Remaining Chronos recurrence and Growth milestone expansion are pending.
+
+Build 02 and Build 03 first browser runs failed after idle-lock scenario: Day Plan summary not visible. Core passed. Main retest isolates clock-controlled page, reloads and unlocks. Build 04 candidate branch contains same test isolation, v4 journal schema and date-linked reflection UI. No merge/deployment until all required tests pass. Media attachments and periodic reviews remain pending.
