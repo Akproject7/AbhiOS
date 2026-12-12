@@ -2,15 +2,16 @@ export type Duty='day'|'night'|'overtime'|'off'|'unspecified';
 export type DayMode='normal'|'minimum'|'recovery';
 export type Task={id:string;title:string;date:string;done:boolean;minutes?:number;previousDates?:string[]};
 export type DayPlan={date:string;duty:Duty;mode:DayMode;commitment:number;rest:number;buffer:number};
-export type State={version:2;tasks:Task[];plans:DayPlan[]};
-export const empty=():State=>({version:2,tasks:[],plans:[]});
+export type Idea={id:string;text:string;plan?:{outcome:string;strategy:string;milestone:string;actionId:string}};
+export type State={version:3;tasks:Task[];plans:DayPlan[];ideas:Idea[]};
+export const empty=():State=>({version:3,tasks:[],plans:[],ideas:[]});
 export function localDay(d=new Date()):string{return [String(d.getFullYear()).padStart(4,'0'),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
 export function validDay(s:unknown):s is string{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<'1900-01-01'||s>'9999-12-31')return false;const d=new Date(s+'T00:00:00Z');return Number.isFinite(d.valueOf())&&d.toISOString().slice(0,10)===s;}
 const minutes=(x:unknown):x is number=>typeof x==='number'&&Number.isInteger(x)&&x>=0&&x<=1440;
 export function validate(x:unknown):State{
  if(!x||typeof x!=='object')throw Error('Invalid vault data');
- const v=x as {version:number;tasks:Task[];plans?:DayPlan[]};
- if(![1,2].includes(v.version)||!Array.isArray(v.tasks)||v.tasks.length>20000||(v.version===2&&!Array.isArray(v.plans)))throw Error('Unsupported vault data');
+ const v=x as {version:number;tasks:Task[];plans?:DayPlan[];ideas?:Idea[]};
+ if(![1,2,3].includes(v.version)||!Array.isArray(v.tasks)||v.tasks.length>20000||(v.version>=2&&!Array.isArray(v.plans))||(v.version===3&&!Array.isArray(v.ideas)))throw Error('Unsupported vault data');
  const ids=new Set<string>();const tasks:Task[]=[];
  for(const t of v.tasks){
   if(!t||typeof t.id!=='string'||!/^[0-9a-f-]{36}$/.test(t.id)||ids.has(t.id)||typeof t.title!=='string'||!t.title.trim()||t.title.length>500||!validDay(t.date)||typeof t.done!=='boolean')throw Error('Invalid action');
@@ -21,7 +22,10 @@ export function validate(x:unknown):State{
  const plans:DayPlan[]=[];const dates=new Set<string>();const source=v.version===1?[]:v.plans!;
  if(source.length>20000)throw Error('Too many day plans');
  for(const p of source){if(!p||!validDay(p.date)||dates.has(p.date)||!['day','night','overtime','off','unspecified'].includes(p.duty)||!['normal','minimum','recovery'].includes(p.mode)||![p.commitment,p.rest,p.buffer].every(minutes))throw Error('Invalid day plan');dates.add(p.date);plans.push({date:p.date,duty:p.duty,mode:p.mode,commitment:p.commitment,rest:p.rest,buffer:p.buffer});}
- return {version:2,tasks,plans};
+ const ideas:Idea[]=[];const ideaIds=new Set<string>();const actionIds=new Set<string>();const rawIdeas=v.version===3?v.ideas!:[];
+ if(rawIdeas.length>10000)throw Error('Too many ideas');
+ for(const i of rawIdeas){if(!i||typeof i.id!=='string'||!/^[0-9a-f-]{36}$/.test(i.id)||ideaIds.has(i.id)||typeof i.text!=='string'||!i.text.trim()||i.text.length>2000)throw Error('Invalid captured idea');ideaIds.add(i.id);if(i.plan!==undefined){const p=i.plan;if(!p||![p.outcome,p.strategy,p.milestone].every(x=>typeof x==='string'&&!!x.trim()&&x.length<=1000)||typeof p.actionId!=='string'||!ids.has(p.actionId)||actionIds.has(p.actionId))throw Error('Invalid growth plan');actionIds.add(p.actionId);ideas.push({id:i.id,text:i.text,plan:{outcome:p.outcome,strategy:p.strategy,milestone:p.milestone,actionId:p.actionId}});}else ideas.push({id:i.id,text:i.text});}
+ return {version:3,tasks,plans,ideas};
 }
 export function addTask(s:State,title:string,date:string,duration?:number):State{return validate({...s,tasks:[...s.tasks,{id:crypto.randomUUID(),title:title.trim(),date,done:false,...(duration===undefined?{}:{minutes:duration})}]});}
 export function toggle(s:State,id:string):State{return {...s,tasks:s.tasks.map(t=>t.id===id?{...t,done:!t.done}:t)};}
