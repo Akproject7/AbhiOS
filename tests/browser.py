@@ -100,6 +100,13 @@ try:
   tab.select_option('#practice-choice',label='Sample learning method');tab.fill('#practice-minutes','10');tab.get_by_role('button',name='Schedule practice').click();expect(tab.locator('#tasks')).to_contain_text('Review one sample page')
   tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');tab.click('#nav-vault');expect(tab.locator('#knowledge-list')).to_contain_text('Sample learning method');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#knowledge-list').inner_text()==''
   print('PASS private library, search, calendar practice and persistence')
+  tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#workspace')).to_be_visible();tab.click('#nav-vault')
+  tab.get_by_text('Money records',exact=True).click();tab.select_option('#money-kind','income');tab.fill('#money-amount','100.50');tab.fill('#money-category','Sample income');tab.get_by_role('button',name='Save money record').click();expect(tab.locator('#money-list')).to_contain_text('Sample income')
+  tab.select_option('#money-kind','expense');tab.fill('#money-amount','12.25');tab.fill('#money-category','Sample expense');tab.get_by_role('button',name='Save money record').click();expect(tab.locator('#money-summary')).to_contain_text('88.25')
+  tab.get_by_text('Personal belongings',exact=True).click();tab.fill('#item-name','Sample toolkit');tab.fill('#item-category','Tools');tab.get_by_role('button',name='Save belonging').click();expect(tab.locator('#item-list')).to_contain_text('Sample toolkit');tab.select_option('select[aria-label="Status of Sample toolkit"]','owned');expect(tab.locator('select[aria-label="Status of Sample toolkit"]')).to_have_value('owned')
+  tab.get_by_text('Responsibilities & routines',exact=True).click();tab.select_option('#responsibility-kind','personal');tab.fill('#responsibility-title','Sample chore');tab.fill('#responsibility-minutes','5');tab.get_by_role('button',name='Schedule responsibility').click();expect(tab.locator('#tasks')).to_contain_text('Sample chore')
+  tab.reload();tab.fill('#pass',new_password);tab.click('#unlock');tab.click('#nav-vault');expect(tab.locator('#money-list')).to_contain_text('Sample expense');expect(tab.locator('#item-list')).to_contain_text('Sample toolkit');expect(tab.locator('#responsibility-list')).to_contain_text('Sample chore');tab.click('#lock');expect(tab.locator('#workspace')).to_be_hidden();assert tab.locator('#money-list').inner_text()==''
+  print('PASS personal life ledger, belongings, responsibilities and encrypted persistence')
   assert not errors,errors
   browser.close()
 finally:
