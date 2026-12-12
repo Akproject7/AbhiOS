@@ -3,3 +3,5 @@
 Build 00: technical tests passed at 1b76ea7. GitHub Actions run 48953071404. Vercel compilation and deployment ready; check authentication on actual device before testing with fabricated records. Repository public by owner choice: no private planning content, keys, personal data or real backups in Git. Full private master blueprint remains in the owner's local package. Supabase is untouched; no cloud sync.
 
 Next: Build 01 secure foundation. Preserve backup format compatibility and existing data; strengthen session lifecycle, backup verification and migration safety, test storage failure and recovery paths, add strict hosting response headers, and review platform storage limitations. Native Android and account-level auth remain separate release gates. Do not label production-safe until reviewed. Pin dependencies with a lockfile and repeat full browser CI for each change.
+
+Build 01 candidate: maintain v1 format, non-destructive backup verification, atomic passphrase change, idle/resume locking, and configured security headers. New browser tests must pass before deployment. No cloud, private data, or Supabase modifications.

@@ -53,6 +53,23 @@ try:
   dest.fill('#title','First tab wins');dest.get_by_role('button',name='Add action').click();expect(dest.locator('#tasks')).to_contain_text('First tab wins')
   tab.fill('#title','Stale write');tab.get_by_role('button',name='Add action').click();expect(tab.locator('#status')).to_contain_text('Vault changed in another tab');tab.click('#lock');tab.fill('#pass',password);tab.click('#unlock');expect(tab.locator('#tasks')).to_contain_text('First tab wins');expect(tab.locator('#tasks')).not_to_contain_text('Stale write')
   print('PASS stale tab cannot overwrite newer records')
+  # Build 01: verify independent backup without altering current records.
+  tab.click('#nav-vault');tab.get_by_text('Verify an encrypted backup',exact=True).click()
+  tab.set_input_files('#verify-file',str(bad));tab.fill('#verify-pass',password);tab.get_by_role('button',name='Verify backup',exact=True).click();expect(tab.locator('#status')).to_have_text('Backup verification failed. No data changed.')
+  tab.set_input_files('#verify-file',str(backup));tab.fill('#verify-pass',password);tab.get_by_role('button',name='Verify backup',exact=True).click();expect(tab.locator('#status')).to_have_text('Backup verified: 2 actions. No local data changed.');expect(tab.locator('#tasks')).to_contain_text('First tab wins')
+  tab.get_by_text('Change vault passphrase',exact=True).click()
+  new_password='new synthetic fixture passphrase 2026'
+  def rotate(old,new,confirmation):
+   tab.fill('#current-pass',old);tab.fill('#new-pass',new);tab.fill('#new-confirm',confirmation);tab.get_by_role('button',name='Change passphrase',exact=True).click()
+  rotate(password,new_password,'mismatch');expect(tab.locator('#status')).to_have_text('New passphrases do not match.')
+  rotate('incorrect',new_password,new_password);expect(tab.locator('#status')).to_have_text('Current passphrase is incorrect.')
+  rotate(password,new_password,new_password);expect(tab.locator('#status')).to_contain_text('Passphrase changed.')
+  tab.click('#lock');tab.fill('#pass',password);tab.click('#unlock');expect(tab.locator('#status')).to_have_text('Incorrect passphrase or damaged vault.')
+  tab.fill('#pass',new_password);tab.click('#unlock');expect(tab.locator('#tasks')).to_contain_text('First tab wins')
+  print('PASS non-destructive backup verification, wrong current password and mismatch rejected, atomic passphrase rotation')
+  idle=other.new_page();idle.clock.install();idle.goto(url);expect(idle.locator('#gate-title')).to_have_text('Unlock your vault');idle.fill('#pass',new_password);idle.click('#unlock');expect(idle.locator('#workspace')).to_be_visible()
+  idle.clock.fast_forward(301000);expect(idle.locator('#gate-title')).to_have_text('Unlock your vault');expect(idle.locator('#workspace')).to_be_hidden();assert idle.locator('#tasks').inner_text()==''
+  print('PASS automatic inactivity lock and private UI clearing')
   assert not errors,errors
   browser.close()
 finally:
